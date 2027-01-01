@@ -1,7 +1,11 @@
 <?xml version="1.0" ?>
 
+<!-- dense_distrib_env: uniform_distrib_env with the nine buoy poses scaled x0.6 about the
+     field centroid (-453.3, 231.0). Nearest-neighbour spacing 55.2 -> 33.1 m; median closest
+     approach on a leg 55 -> 33 m, ~0.9x the measured detection floor (~35 m). A sweep point
+     on the spacing axis, generated 2026-09-21. Everything else is verbatim. -->
 <sdf version="1.9">
-  <world name="clustered_distrib_env_fog">
+  <world name="dense_distrib_env_fog">
 
     <physics name="4ms" type="dart">
       <max_step_size>0.004</max_step_size>
@@ -369,7 +373,7 @@
     <include>
       <!-- <name>robotx_light_buoy_rgb</name> -->
       <name>robotx_light_buoy_1</name>
-      <pose>-560 180 0.32 0 0 0</pose>
+      <pose>-498.1 204.0 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_rgb</uri> -->
       <uri>robotx_light_buoy_1</uri>
 
@@ -408,7 +412,7 @@
     <include>
       <!-- <name>robotx_light_buoy_bgr</name> -->
       <name>robotx_light_buoy_2</name>
-      <pose>-520 180 0.32 0 0 0</pose> 
+      <pose>-459.7 204.0 0.32 0 0 0</pose> 
       <!-- <uri>robotx_light_buoy_bgr</uri> -->
       <uri>robotx_light_buoy_2</uri>
 
@@ -447,7 +451,7 @@
     <include>
       <!-- <name>robotx_light_buoy_bgy</name> -->
       <name>robotx_light_buoy_3</name>
-      <pose>-560 220 0.32 0 0 0</pose> 
+      <pose>-421.3 204.0 0.32 0 0 0</pose> 
       <!-- <uri>robotx_light_buoy_bgy</uri> -->
       <uri>robotx_light_buoy_3</uri>
 
@@ -486,7 +490,7 @@
     <include>
       <!-- <name>robotx_light_buoy_gbr</name> -->
       <name>robotx_light_buoy_4</name>
-      <pose>-520 220 0.32 0 0 0</pose> 
+      <pose>-478.9 231.0 0.32 0 0 0</pose> 
       <!-- <uri>robotx_light_buoy_gbr</uri> -->
       <uri>robotx_light_buoy_4</uri>
 
@@ -525,7 +529,7 @@
     <include>
       <!-- <name>robotx_light_buoy_rbg</name> -->
       <name>robotx_light_buoy_5</name>
-      <pose>-430 200 0.32 0 0 0</pose>
+      <pose>-440.5 231.0 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_rbg</uri> -->
       <uri>robotx_light_buoy_5</uri>
 
@@ -564,7 +568,7 @@
     <include>
       <!-- <name>robotx_light_buoy_rgy</name> -->
       <name>robotx_light_buoy_6</name>
-      <pose>-350 200 0.32 0 0 0</pose>
+      <pose>-402.1 231.0 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_rgy</uri> -->
       <uri>robotx_light_buoy_6</uri>
 
@@ -603,7 +607,7 @@
     <include>
       <!-- <name>robotx_light_buoy_ybr</name> -->
       <name>robotx_light_buoy_7</name>
-      <pose>-390 240 0.32 0 0 0</pose>
+      <pose>-498.1 258.0 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_ybr</uri> -->
       <uri>robotx_light_buoy_7</uri>
 
@@ -642,7 +646,7 @@
     <include>
       <!-- <name>robotx_light_buoy_ygb</name> -->
       <name>robotx_light_buoy_8</name>
-      <pose>-390 160 0.32 0 0 0</pose>
+      <pose>-459.7 258.0 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_ygb</uri> -->
       <uri>robotx_light_buoy_8</uri>
 
@@ -681,7 +685,7 @@
     <include>
       <!-- <name>robotx_light_buoy_yrg</name> -->
       <name>robotx_light_buoy_9</name>
-      <pose>-390 200 0.32 0 0 0</pose>
+      <pose>-421.3 258.0 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_yrg</uri> -->
       <uri>robotx_light_buoy_9</uri>
 

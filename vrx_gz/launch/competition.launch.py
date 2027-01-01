@@ -23,8 +23,8 @@ import vrx_gz.launch
 from vrx_gz.model import Model
 
 
-WEATHERS = ('clear', 'fog', 'night')
-ENVS = ('clustered', 'boundary', 'uniform')
+WEATHERS = ('clear', 'fog', 'night', 'glare')
+ENVS = ('uniform', 'dense', 'dense08')
 
 
 def compose_world(env, weather, world_fallback):
@@ -99,13 +99,13 @@ def generate_launch_description():
                         'otherwise the world is composed from env+weather.'),
         DeclareLaunchArgument(
             'env',
-            default_value='clustered',
-            description='Distribution env: "clustered", "boundary", "uniform", '
+            default_value='uniform',
+            description='Distribution env: "uniform", '
                         'or empty to use `world` directly.'),
         DeclareLaunchArgument(
             'weather',
             default_value='clear',
-            description='Weather variant: "clear", "fog", or "night". '
+            description='Weather variant: "clear", "fog", "night", or glare '
                         '"night" also enables WAM-V deck/camera lights.'),
         DeclareLaunchArgument(
             'sim_mode',

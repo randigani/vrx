@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 
 <sdf version="1.9">
-  <world name="boundary_distrib_env_fog">
+  <world name="uniform_distrib_env_moderate">
 
     <physics name="4ms" type="dart">
       <max_step_size>0.004</max_step_size>
@@ -314,13 +314,6 @@
       <grid>false</grid>
       <ambient>1.0 1.0 1.0</ambient>
       <background>0.8 0.8 0.8</background>
-      <fog>
-        <type>linear</type>
-        <color>0.7 0.7 0.7 1.0</color>
-        <density>0.05</density>
-        <start>5</start>
-        <end>80</end>
-      </fog>
     </scene>
 
     <!-- Estimated latitude/longitude of sydneyregatta
@@ -408,7 +401,7 @@
     <include>
       <!-- <name>robotx_light_buoy_bgr</name> -->
       <name>robotx_light_buoy_2</name>
-      <pose>-528 241 0.32 0 0 0</pose> 
+      <pose>-464 186 0.32 0 0 0</pose> 
       <!-- <uri>robotx_light_buoy_bgr</uri> -->
       <uri>robotx_light_buoy_2</uri>
 
@@ -447,7 +440,7 @@
     <include>
       <!-- <name>robotx_light_buoy_bgy</name> -->
       <name>robotx_light_buoy_3</name>
-      <pose>-528 296 0.32 0 0 0</pose> 
+      <pose>-400 186 0.32 0 0 0</pose> 
       <!-- <uri>robotx_light_buoy_bgy</uri> -->
       <uri>robotx_light_buoy_3</uri>
 
@@ -486,7 +479,7 @@
     <include>
       <!-- <name>robotx_light_buoy_gbr</name> -->
       <name>robotx_light_buoy_4</name>
-      <pose>-475 296 0.32 0 0 0</pose> 
+      <pose>-496 231 0.32 0 0 0</pose> 
       <!-- <uri>robotx_light_buoy_gbr</uri> -->
       <uri>robotx_light_buoy_4</uri>
 
@@ -525,7 +518,7 @@
     <include>
       <!-- <name>robotx_light_buoy_rbg</name> -->
       <name>robotx_light_buoy_5</name>
-      <pose>-421 296 0.32 0 0 0</pose>
+      <pose>-432 231 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_rbg</uri> -->
       <uri>robotx_light_buoy_5</uri>
 
@@ -564,7 +557,7 @@
     <include>
       <!-- <name>robotx_light_buoy_rgy</name> -->
       <name>robotx_light_buoy_6</name>
-      <pose>-368 296 0.32 0 0 0</pose>
+      <pose>-368 231 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_rgy</uri> -->
       <uri>robotx_light_buoy_6</uri>
 
@@ -603,7 +596,7 @@
     <include>
       <!-- <name>robotx_light_buoy_ybr</name> -->
       <name>robotx_light_buoy_7</name>
-      <pose>-368 241 0.32 0 0 0</pose>
+      <pose>-528 276 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_ybr</uri> -->
       <uri>robotx_light_buoy_7</uri>
 
@@ -642,7 +635,7 @@
     <include>
       <!-- <name>robotx_light_buoy_ygb</name> -->
       <name>robotx_light_buoy_8</name>
-      <pose>-368 186 0.32 0 0 0</pose>
+      <pose>-464 276 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_ygb</uri> -->
       <uri>robotx_light_buoy_8</uri>
 
@@ -681,7 +674,7 @@
     <include>
       <!-- <name>robotx_light_buoy_yrg</name> -->
       <name>robotx_light_buoy_9</name>
-      <pose>-448 186 0.32 0 0 0</pose>
+      <pose>-400 276 0.32 0 0 0</pose>
       <!-- <uri>robotx_light_buoy_yrg</uri> -->
       <uri>robotx_light_buoy_9</uri>
 
@@ -916,7 +909,7 @@
           key: "gain"
           value {
             type: DOUBLE
-            double_value: 0.3
+            double_value: 2.5
           }
         }
         params {
