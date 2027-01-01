@@ -220,10 +220,10 @@ bool FieldLightBuoyPlugin::Implementation::ParseSDF(sdf::ElementPtr _sdf){
 
   this->environment = _sdf->GetElement("environment")->Get<std::string>();
 
-  this->updateInterval = 60.0;
-  if (_sdf->HasElement("update_interval")){
-    this->updateInterval = _sdf->GetElement("update_interval")->Get<double>();
-  }
+  this->updateInterval = 4.0;
+  // if (_sdf->HasElement("update_interval")){
+  //   this->updateInterval = _sdf->GetElement("update_interval")->Get<double>();
+  // }
 
   // Optional <field_seed> for reproducible OU realisation. Falls back to
   // FIELD_SEED env var so launches can override without editing world SDFs.
@@ -296,7 +296,7 @@ void FieldLightBuoyPlugin::Implementation::InitializeField(
         s_sharedRng = std::mt19937(rd());
       }
 
-      double gp2IntervalSec = 4800.0;
+      double gp2IntervalSec = 8.0;  // 4800, brought down for testing!!!
       if (const char *envGp2 = std::getenv("GP2_INTERVAL")){
         try {
           gp2IntervalSec = std::stod(envGp2);
@@ -407,7 +407,8 @@ void FieldLightBuoyPlugin::Implementation::InitializeField(
       // Create Gazebo transport publisher (once)
       if (!s_ownershipDetermined && !s_sharedGPs.empty()){
         std::vector<gz::transport::MessagePublisher> pubs;
-        s_transportNode.TopicInfo("/buoy_visual_colors", pubs);
+        std::vector<gz::transport::MessagePublisher> subs;
+        s_transportNode.TopicInfo("/buoy_visual_colors", pubs, subs);
 
         if (pubs.empty()){
           s_gpPub = s_transportNode.Advertise<gz::msgs::StringMsg>("/gp_field_state");
@@ -788,10 +789,10 @@ void FieldLightBuoyPlugin::Implementation::Update(){
               gpInterval = this->updateInterval;
           }
 
-          if (gp.nextUpdateSec < 0.0) gp.nextUpdateSec = simTimeSec;   // first cycle init
+          if (gp.nextUpdateSec < 0.0) gp.nextUpdateSec = 0.0;   // first cycle init
           if (simTimeSec + 1e-6 >= gp.nextUpdateSec){
             StepGP(gp, gpInterval, s_sharedRng, s_sharedNormalDist);
-            gp.nextUpdateSec = simTimeSec + gpInterval;
+            gp.nextUpdateSec += gpInterval;
           }
         }
         // PublishGPState is deferred until all buoys evaluate

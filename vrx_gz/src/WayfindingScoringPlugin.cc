@@ -148,8 +148,12 @@ void WayfindingScoringPlugin::Configure(const sim::Entity &_entity,
     //  snippet from UUV Simulator SphericalCoordinatesROSInterfacePlugin.cc
     math::Vector3d scVec(latlonyaw.X(), latlonyaw.Y(), 0.0);
   
+    // gz-math 8+ API:
+    // positions are passed as CoordinateVector3 (lat/lon as math::Angle).
     math::Vector3d cartVec =
-      this->dataPtr->sc.LocalFromSphericalPosition(scVec);
+      this->dataPtr->sc.LocalFromSphericalPosition(math::CoordinateVector3::Spherical(
+        math::Angle(GZ_DTOR(scVec.X())), math::Angle(GZ_DTOR(scVec.Y())),
+        scVec.Z())).value().AsMetricVector().value();
   
     cartVec.Z() = latlonyaw.Z();
 

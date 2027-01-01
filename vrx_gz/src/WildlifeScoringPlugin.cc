@@ -738,7 +738,12 @@ void WildlifeScoringPlugin::Implementation::PublishAnimalLocations(
 
     auto in = math::SphericalCoordinates::CoordinateType::GLOBAL;
     auto out = math::SphericalCoordinates::CoordinateType::SPHERICAL;
-    auto latlon = this->sc.PositionTransform(pose.Pos(), in, out);
+    // gz-math 8+ API:
+    // PositionTransform takes and returns CoordinateVector3.
+    auto geo = this->sc.PositionTransform(
+      math::CoordinateVector3::Metric(pose.Pos()), in, out).value();
+    math::Vector3d latlon(
+      geo.Lat()->Radian(), geo.Lon()->Radian(), geo.Z().value());
     latlon.X(GZ_RTOD(latlon.X()));
     latlon.Y(GZ_RTOD(latlon.Y()));
 

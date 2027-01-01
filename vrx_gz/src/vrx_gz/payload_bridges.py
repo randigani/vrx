@@ -15,7 +15,7 @@
 
 from vrx_gz.bridge import Bridge, BridgeDirection
 
-import sdformat14 as sdf
+import sdformat as sdf
 
 
 def gz_prefix(world_name, model_name, link_name, sensor_name):

@@ -380,8 +380,12 @@ void PerceptionScoringPlugin::Implementation::ProcessAttempts(
       {
         // Convert geo pose to Gazebo pose.
         math::Vector3d scVec(_msg.position().x(), _msg.position().y(), 0);
+        // gz-math 8+ API:
+        // positions are passed as CoordinateVector3 (lat/lon as math::Angle).
         math::Vector3d cartVec = this->world->SphericalCoordinates(
-          _ecm)->LocalFromSphericalPosition(scVec);
+          _ecm)->LocalFromSphericalPosition(math::CoordinateVector3::Spherical(
+        math::Angle(GZ_DTOR(scVec.X())), math::Angle(GZ_DTOR(scVec.Y())),
+        scVec.Z())).value().AsMetricVector().value();
 
         // Get current pose of the current object.
         math::Pose3d truePose =

@@ -145,8 +145,12 @@ void StationkeepingScoringPlugin::Configure(const sim::Entity &_entity,
     // Convert lat/lon to local
     // Snippet from UUV Simulator SphericalCoordinatesROSInterfacePlugin.cc
     math::Vector3d scVec(this->dataPtr->goalLat, this->dataPtr->goalLon, 0.0);
+    // gz-math 8+ API:
+    // positions are passed as CoordinateVector3 (lat/lon as math::Angle).
     math::Vector3d cartVec =
-      this->dataPtr->sc.LocalFromSphericalPosition(scVec);
+      this->dataPtr->sc.LocalFromSphericalPosition(math::CoordinateVector3::Spherical(
+        math::Angle(GZ_DTOR(scVec.X())), math::Angle(GZ_DTOR(scVec.Y())),
+        scVec.Z())).value().AsMetricVector().value();
 
     // Store local 2D location and yaw
     this->dataPtr->goalX = cartVec.X();
@@ -167,7 +171,12 @@ void StationkeepingScoringPlugin::Configure(const sim::Entity &_entity,
 
     auto in = math::SphericalCoordinates::CoordinateType::GLOBAL;
     auto out = math::SphericalCoordinates::CoordinateType::SPHERICAL;
-    auto scVec = this->dataPtr->sc.PositionTransform(cartVec, in, out);
+    // gz-math 8+ API:
+    // PositionTransform takes and returns CoordinateVector3.
+    auto geo = this->dataPtr->sc.PositionTransform(
+      math::CoordinateVector3::Metric(cartVec), in, out).value();
+    math::Vector3d scVec(
+      geo.Lat()->Radian(), geo.Lon()->Radian(), geo.Z().value());
     scVec.X(GZ_RTOD(scVec.X()));
     scVec.Y(GZ_RTOD(scVec.Y()));
 
